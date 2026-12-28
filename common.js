@@ -1,5 +1,5 @@
 const API='https://script.google.com/macros/s/AKfycbzB-cSBzeJSH7t3jlxsLErKYRAO4Sas3uuhi5vZ-kaiDIzYe_r3JlM82QqUTA_wsktJiQ/exec';
-const KEY=new URLSearchParams(location.hash.slice(1)).get('k')||'';
+const KEY=(/[#&]k=([0-9a-f]+)/.exec(location.hash)||[])[1]||'';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s??'').replace(/[\u0591-\u05C7]/g,'').replace(/[׳’`']/g,"'").replace(/[״”“"]/g,'"').replace(/קרית/g,'קריית').replace(/\s+/g,' ').trim().toLowerCase();

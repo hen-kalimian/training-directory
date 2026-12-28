@@ -12,7 +12,7 @@ input,select{font:500 17px Rubik,sans-serif;color:inherit;border:1.5px solid #FB
 </style></head><body><main><h1>משתתפות ההכשרה</h1><p class="sub" id="sub">&nbsp;</p>
 <div class="tools"><div class="row"><input id="q" type="search" placeholder="חיפוש לפי שם, מקצוע, עיר או טלפון" aria-label="חיפוש"><select id="city" aria-label="סינון לפי עיר"><option value="">כל הערים</option></select></div><div class="chips" id="chips"></div></div>
 <p class="count" id="count" aria-live="polite"></p><div class="list" id="list"><p class="msg">הרשימה נטענת...</p></div></main>
-<script src="common.js"></script><script>
+<script src="common.js?v=2"></script><script>
 const COL={'גננות':'#FDE1EA','מורות':'#DDF3EA','קלינאיות תקשורת':'#DCEFF8','מרפאות בעיסוק':'#FDF3D0','מקצוע אחר':'#F1E9FA'};let R=[],g='';
 function draw(){const q=$('#q').value,c=$('#city').value;const l=R.filter(r=>(!g||group(r.job)===g)&&(!c||r.city===c)&&hit(r,q));
 $('#count').textContent=l.length===R.length?'':(l.length===1?'נמצאה משתתפת אחת':'נמצאו '+l.length+' משתתפות');

@@ -10,7 +10,7 @@ form{text-align:right;border:1.5px solid #111;padding:16px;margin-top:12px;backg
 </style></head><body><main><span class="tag">טיוטה</span><h1>עדכון פרטים של משתתפות ההכשרה</h1><p>חפשי את השם שלך, לחצי על "עדכון", תקני או השלימי את מה שחסר ולחצי על "שמירה".</p>
 <input id="q" type="search" placeholder="חיפוש השם שלי" aria-label="חיפוש השם שלי"><label class="only"><input type="checkbox" id="only">להציג רק שורות שחסרים בהן פרטים</label>
 <div id="list"><p>הרשימה נטענת...</p></div><div class="end" id="end" hidden><p>השם שלך לא מופיע ברשימה?</p><button id="add">הוספת השם שלי</button><div id="addbox"></div></div></main>
-<script src="../common.js"></script><script>
+<script src="../common.js?v=2"></script><script>
 const L={first:'שם פרטי',last:'שם משפחה',phone:'טלפון',city:'עיר מגורים',job:'מקצוע'},S=['גננת','מורה','קלינאית תקשורת','מרפאה בעיסוק'];let R=[],open=null,done=null;
 const form=r=>`<form data-id="${r.id||''}" novalidate><div class="fg">${Object.keys(L).map(f=>`<label class="${f==='job'?'w':''}">${L[f]}<input name="${f}" type="${f==='phone'?'tel':'text'}" ${f==='phone'?'dir="ltr" style="text-align:right"':''} maxlength="80" autocomplete="off" value="${esc(r[f])}">${f==='job'?'<span class="sug">'+S.map(s=>`<button type="button" data-s="${s}">${s}</button>`).join('')+'</span>':''}</label>`).join('')}</div><p class="err" hidden></p><div class="act"><button class="k" type="submit">שמירה</button><button type="button" data-x>ביטול</button></div></form>`;
 function draw(){const q=$('#q').value,o=$('#only').checked;const l=R.filter(r=>r.id===open||(hit(r,q)&&(!o||!r.city||!r.job||!r.phone)));

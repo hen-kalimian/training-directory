@@ -12,8 +12,8 @@ input,select{font:500 17px Rubik,sans-serif;color:inherit;border:1.5px solid #FB
 </style></head><body><main><h1>משתתפות ההכשרה</h1><p class="sub" id="sub">&nbsp;</p>
 <div class="tools"><div class="row"><input id="q" type="search" placeholder="חיפוש לפי שם, מקצוע, עיר או טלפון" aria-label="חיפוש"><select id="city" aria-label="סינון לפי עיר"><option value="">כל הערים</option></select></div><div class="chips" id="chips"></div></div>
 <p class="count" id="count" aria-live="polite"></p><div class="list" id="list"><p class="msg">הרשימה נטענת...</p></div></main>
-<script src="common.js?v=2"></script><script>
-const COL={'גננות':'#FDE1EA','מורות':'#DDF3EA','קלינאיות תקשורת':'#DCEFF8','מרפאות בעיסוק':'#FDF3D0','מקצוע אחר':'#F1E9FA'};let R=[],g='';
+<script src="common.js?v=3"></script><script>
+const COL={'גננות':'#FDE1EA','מורות':'#DDF3EA','קלינאיות תקשורת':'#DCEFF8','מרפאות בעיסוק':'#FDF3D0','לא מתחום החינוך':'#FBE3D6','מקצוע אחר':'#F1E9FA'};let R=[],g='';
 function draw(){const q=$('#q').value,c=$('#city').value;const l=R.filter(r=>(!g||group(r.job)===g)&&(!c||r.city===c)&&hit(r,q));
 $('#count').textContent=l.length===R.length?'':(l.length===1?'נמצאה משתתפת אחת':'נמצאו '+l.length+' משתתפות');
 $('#list').innerHTML=l.length?'<div class="r h"><span>שם פרטי</span><span>שם משפחה</span><span>מקצוע</span><span>עיר מגורים</span><span>טלפון</span></div>'+l.map(r=>{const d=digits(r.phone);return`<div class="r"><span class="f">${esc(r.first)}</span><span class="l">${esc(r.last)}</span><i class="brk"></i><span class="j">${r.job?`<span class="g" style="background:${COL[group(r.job)]}">${esc(r.job)}</span>`:''}</span><span class="c">${esc(r.city)}</span><span class="ph">${d?`<a href="tel:${d}">${esc(r.phone)}</a><a class="w" target="_blank" rel="noopener" href="https://wa.me/972${d.replace(/^0/,'')}">וואטסאפ</a>`:''}</span></div>`}).join(''):'<p class="msg">לא נמצאה משתתפת מתאימה</p>'}
